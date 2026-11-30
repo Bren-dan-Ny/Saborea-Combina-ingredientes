@@ -11,12 +11,11 @@ const Favorites = () => {
       <VStack
         align="start"
         gap={6}
-        pb={4}
-        pt={4}
-        mx={{ base: 4, md: 8, lg: 16 }}
+        py={10}
+        mx={{ base: 6, md: 12, lg: 20 }}
         my={4}
       >
-        <VStack align="stretch" gap={4}>
+        <VStack align="stretch" gap={4} mb={6}>
           <Text
             fontSize="x-small"
             fontWeight="bold"
@@ -32,7 +31,7 @@ const Favorites = () => {
         </VStack>
 
         {favorites.length === 0 ? (
-          <Flex w="100%" justify="center" py={20}>
+          <Flex w="100%" justify="center" py={10}>
             <Text color="gray.500" fontSize="lg">
               Aún no tienes recetas guardadas. ¡Explora y dale al corazón!
             </Text>
@@ -40,7 +39,11 @@ const Favorites = () => {
         ) : (
           <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={8} w="100%">
             {favorites.map((recipe) => (
-              <RecipeCard key={recipe.id} recipe={recipe} />
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                showIngredients={false}
+              />
             ))}
           </SimpleGrid>
         )}

@@ -24,6 +24,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
+  // Revisa si hay sesión guardada al cargar la página
   useEffect(() => {
     const sesionGuardada = localStorage.getItem("SesionSaborea");
     if (sesionGuardada) {
@@ -32,45 +33,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (username: string, password: string) => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
     try {
-      if (window.location.hostname !== "localhost") {
-        if (username === "admin1" && password === "adminpass") {
-          const sesion = { username: "admin1" };
-          localStorage.setItem("SesionSaborea", JSON.stringify(sesion));
-          setUser(sesion);
-          return { success: true };
-        } else {
-          return {
-            success: false,
-            message: "Usuario o contraseña incorrectos (Demo)",
-          };
-        }
-      }
-
-      const response = await fetch(
-        `http://localhost:3000/user?username=${username}`,
-      );
-      const data = await response.json();
-
-      if (data.length === 0) {
-        return { success: false, message: "Usuario no encontrado" };
-      }
-
-      const usuarioEncontrado = data[0];
-
-      if (usuarioEncontrado.password === password) {
-        const sesion = { username: usuarioEncontrado.username };
-
+      if (username === "admin1" && password === "adminpass") {
+        const sesion = { username: "admin1" };
         localStorage.setItem("SesionSaborea", JSON.stringify(sesion));
         setUser(sesion);
-
         return { success: true };
       } else {
-        return { success: false, message: "Contraseña incorrecta" };
+        return {
+          success: false,
+          message: "Usuario o contraseña incorrectos (Demo)",
+        };
       }
     } catch (error) {
-      console.error("Error al conectar con el servidor:", error);
-      return { success: false, message: "Error de conexión" };
+      return { success: false, message: "Error al iniciar sesión" };
     }
   };
 

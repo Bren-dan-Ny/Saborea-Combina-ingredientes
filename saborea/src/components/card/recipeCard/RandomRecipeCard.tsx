@@ -39,7 +39,7 @@ export const RandomRecipeCard = ({ recipe }: RandomRecipeProps) => {
           />
 
           {/* 1. Aquí reemplazamos todo el IconButton por tu componente */}
-          <FavoriteButton recipe={recipe} />
+          <FavoriteButton recipe={recipe} isFloating={true} />
         </Box>
 
         <Box p={7}>
@@ -50,7 +50,7 @@ export const RandomRecipeCard = ({ recipe }: RandomRecipeProps) => {
                 textTransform="uppercase"
                 letterSpacing="widest"
                 fontSize="xs"
-                color="orangeBrand"
+                color="orangered"
                 fontWeight="bold"
               >
                 {recipe.readyInMinutes} min

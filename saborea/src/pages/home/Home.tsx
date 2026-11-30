@@ -4,7 +4,7 @@ import RecipeList from "../../components/card/recipeList/RecipeList";
 import {
   searchRecipesByIngredients,
   getRandomRecipes,
-} from "../../services/mealService";
+} from "../../services/dataService";
 import { Text, Flex, Heading, VStack, Box } from "@chakra-ui/react";
 import HeroSection from "../../components/hero/HeroSection";
 
@@ -51,7 +51,7 @@ const Home = () => {
           pb={{ base: 10, lg: 16 }}
         >
           <VStack
-            mb={4}
+            mb={10}
             align="stretch"
             id="recetas"
             borderBottom="1px solid"

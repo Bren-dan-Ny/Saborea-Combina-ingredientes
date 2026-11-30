@@ -6,7 +6,7 @@ import {
 } from "react";
 import { Flex, Text, Button, Input, Box, Tag } from "@chakra-ui/react";
 import { CiSearch } from "react-icons/ci";
-import { autocompleteIngredients } from "../../services/mealService";
+import { autocompleteIngredients } from "../../services/dataService";
 
 const MAX_INGREDIENTES = 2;
 
@@ -94,11 +94,10 @@ const SearchBar = ({ onSearch, isLoading }: SearchHeroProps) => {
               <CiSearch size="24px" />
             </Flex>
 
-            {/* ETIQUETAS SELECCIONADAS */}
             {selectedIngredients.map((ing) => (
               <Tag.Root
                 key={ing}
-                size={{ base: "sm", md: "md" }} // Un poco más pequeñas
+                size={{ base: "sm", md: "md" }}
                 variant="solid"
                 colorPalette="orangered"
                 flexShrink={0}

@@ -1,13 +1,20 @@
 import { Link as RouterLink } from "react-router-dom";
-import LogoBlanco from "../../assets/saborea_blanco_transparente.png";
-import { Flex, Text, Image, Link, Box } from "@chakra-ui/react";
+import LogoBlanco from "../../assets/sabore-logo-blanco.svg";
+import { Flex, Text, Image, Box } from "@chakra-ui/react";
 import { FaArrowUp } from "react-icons/fa6";
 
 const Footer = () => {
+  const scrollTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <Box as="footer" bg="#171c1a" py={6} px={{ base: 4, md: 8, lg: 16 }}>
       <Flex
-        direction={{ base: "row", md: "row" }}
+        direction="row"
         align={{ base: "start", md: "center" }}
         justify="space-between"
         w="100%"
@@ -23,6 +30,7 @@ const Footer = () => {
           <RouterLink to="/">
             <Image
               src={LogoBlanco}
+              onClick={scrollTop}
               alt="Saborea Logo"
               h={{ base: "35px", md: "50px" }}
               objectFit="contain"
@@ -39,10 +47,14 @@ const Footer = () => {
           </Text>
         </Flex>
 
-        <Link
-          href="#inicio"
-          _hover={{ textDecoration: "none", opacity: 0.8 }}
+        <Box
+          as="button"
+          onClick={scrollTop}
+          cursor="pointer"
+          _hover={{ opacity: 0.8 }}
           mt={{ base: 1, md: 0 }}
+          bg="transparent"
+          border="none"
         >
           <Flex
             color="#d7f05d"
@@ -51,13 +63,11 @@ const Footer = () => {
             fontWeight="bold"
             gap={1}
           >
-            <Box as="span" display={{ base: "none", md: "inline" }}>
-              Volver
-            </Box>
-            arriba
+            <Text display={{ base: "none", md: "block" }}>Volver arriba</Text>
+            <Text display={{ base: "block", md: "none" }}>Subir</Text>
             <FaArrowUp />
           </Flex>
-        </Link>
+        </Box>
       </Flex>
     </Box>
   );

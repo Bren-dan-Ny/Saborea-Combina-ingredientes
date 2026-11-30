@@ -25,9 +25,13 @@ interface Recipe {
 
 interface RecipeCardProps {
   recipe: Recipe;
+  showIngredients?: boolean;
 }
 
-export const RecipeCard = ({ recipe }: RecipeCardProps) => {
+export const RecipeCard = ({
+  recipe,
+  showIngredients = true,
+}: RecipeCardProps) => {
   const dificultad = calculateDifficulty(recipe.readyInMinutes);
 
   return (
@@ -53,11 +57,10 @@ export const RecipeCard = ({ recipe }: RecipeCardProps) => {
             h="100%"
             objectFit="cover"
           />
-          <FavoriteButton recipe={recipe} />
+          <FavoriteButton recipe={recipe} isFloating={true} />
         </Box>
 
         <Box p={5} flex="1" display="flex" flexDirection="column">
-          {/* Tiempo y dificultad (si existen) */}
           {recipe.readyInMinutes && (
             <Flex>
               <HStack gap={3} mb={2} align="center">
@@ -92,7 +95,7 @@ export const RecipeCard = ({ recipe }: RecipeCardProps) => {
             {recipe.title}
           </Heading>
 
-          {recipe.usedIngredientCount !== undefined && (
+          {showIngredients && recipe.usedIngredientCount !== undefined && (
             <Box mt="auto">
               <HStack gap={2} mb={3} flexWrap="wrap">
                 <Badge colorPalette="green" variant="subtle">

@@ -4,10 +4,17 @@ import { useFavorites } from "../../../shared/context/FavoritesContext";
 import { useAuth } from "../../../shared/context/UserContext";
 import { toast } from "sonner"; // <-- Aquí va la notificación
 
-export const FavoriteButton = ({ recipe }: { recipe: any }) => {
+interface FavoriteButtonProps {
+  recipe: any;
+  isFloating?: boolean; // Es opcional, por defecto será false
+}
+
+export const FavoriteButton = ({
+  recipe,
+  isFloating = false,
+}: FavoriteButtonProps) => {
   const { user } = useAuth();
   const { addFavorite, removeFavorite, isFavorite } = useFavorites();
-
   const esFavorito = isFavorite(recipe.id);
 
   const handleToggleFavorite = (e: React.MouseEvent) => {
@@ -31,7 +38,7 @@ export const FavoriteButton = ({ recipe }: { recipe: any }) => {
   return (
     <IconButton
       aria-label="Guardar en favoritos"
-      position="absolute"
+      position={isFloating ? "absolute" : "static"}
       top={3}
       right={3}
       onClick={handleToggleFavorite}
