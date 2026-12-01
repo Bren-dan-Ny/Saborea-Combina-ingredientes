@@ -4,8 +4,6 @@
 
 🔗 **Demo:** _(https://bren-dan-ny.github.io/Saborea-Combina-ingredientes/)_
 
-![Vista previa de Saborea](./docs/preview.png)
-
 ## Funcionalidades
 
 - **Buscador por ingredientes:** ingresa hasta 2 ingredientes y obtén recetas que los incluyan.
