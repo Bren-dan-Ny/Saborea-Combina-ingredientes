@@ -1,7 +1,6 @@
 // src/services/mealService.ts
 import { recipesData } from "../data/recipesData";
 
-// 1. AUTOCOMPLETADO (Usamos una lista local para no gastar API)
 const INGREDIENTES_COMUNES = [
   "Tomate",
   "Aguacate",
@@ -35,7 +34,6 @@ export const autocompleteIngredients = async (query: string) => {
   ).slice(0, 5);
 };
 
-// 2 BUSCAR RECETAS POR INGREDIENTES
 export const searchRecipesByIngredients = async (ingredients: string) => {
   if (!ingredients || ingredients.trim().length === 0) return [];
 
@@ -50,21 +48,18 @@ export const searchRecipesByIngredients = async (ingredients: string) => {
     const nombresIngredientes = recipe.usedIngredients.map((ing: any) =>
       ing.name.toLowerCase(),
     );
-    // Retorna true si al menos uno de los ingredientes buscados está en la receta
     return terminos.some((term) => nombresIngredientes.includes(term));
   });
 
   return resultados;
 };
 
-// 3 RECETAS ALEATORIAS PARA EL INICIO
 export const getRandomRecipes = async () => {
   await new Promise((resolve) => setTimeout(resolve, 500));
 
   return [...recipesData].sort(() => 0.5 - Math.random()).slice(0, 6);
 };
 
-// 4. OBTENER INFO DE UNA RECETA
 export const getRecipeInformation = async (id: string | number) => {
   await new Promise((resolve) => setTimeout(resolve, 300));
 

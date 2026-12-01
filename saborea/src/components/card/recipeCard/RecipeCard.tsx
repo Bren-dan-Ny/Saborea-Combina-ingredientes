@@ -11,20 +11,10 @@ import { FaRegClock } from "react-icons/fa6";
 import { calculateDifficulty } from "../../../shared/utils/calculateDifficulty";
 import { FavoriteButton } from "../../card/favoriteButton/FavoriteButton";
 import { ClickableCard } from "../clickableCard/ClickableCard";
-
-interface Recipe {
-  id: number;
-  title: string;
-  image: string;
-  readyInMinutes?: number;
-  usedIngredientCount?: number;
-  missedIngredientCount?: number;
-  usedIngredients?: { name: string }[];
-  missedIngredients?: { name: string }[];
-}
+import type { RecipeSummary } from "../../../modules/recipe";
 
 interface RecipeCardProps {
-  recipe: Recipe;
+  recipe: RecipeSummary;
   showIngredients?: boolean;
 }
 

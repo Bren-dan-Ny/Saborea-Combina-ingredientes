@@ -8,6 +8,7 @@ const Home = lazy(() => import("../pages/home/Home"));
 const Login = lazy(() => import("../pages/login/Login"));
 const Favorites = lazy(() => import("../pages/favorites/Favorites"));
 const RecipeDetail = lazy(() => import("../pages/recipeDetail/RecipeDetail"));
+const NotFound = lazy(() => import("../pages/notFound/NotFound"));
 
 const AppRoutes = () => {
   return (
@@ -26,6 +27,7 @@ const AppRoutes = () => {
         <Route element={<ProtectedRoute />}>
           <Route path={Paths.favorites} element={<Favorites />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
   );

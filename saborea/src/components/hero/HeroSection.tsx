@@ -72,7 +72,6 @@ const HeroSection = ({ onSearch, isLoading }: HeroSectionProps) => {
           <SearchBar onSearch={onSearch} isLoading={isLoading} />
         </Box>
 
-        {/* COLUMNA DERECHA: La imagen */}
         <Box
           w="100%"
           h={{ base: "300px", md: "450px", lg: "550px" }}

@@ -1,10 +1,3 @@
-// src/data/recipesData.ts
-
-// Cada receta tiene máximo 4 ingredientes y 4 pasos.
-// Sal, pimienta y agua se consideran básicos de despensa: no cuentan como ingrediente.
-// `have: true` = ingrediente que el usuario ya tiene (usedIngredients)
-// `have: false` = ingrediente que le falta (missedIngredients)
-
 type Ingrediente = { name: string; original: string; have: boolean };
 
 const tengo = (name: string, original: string): Ingrediente => ({
@@ -269,7 +262,7 @@ const recetasBase = [
     id: 14,
     title: "Ceviche Clásico de Pescado",
     image:
-      "https://images.pexels.com/photos/15352336/pexels-photo-15352336.jpeg",
+      "https://images.pexels.com/photos/16931502/pexels-photo-16931502.jpeg",
     readyInMinutes: 25,
     servings: 3,
     ingredientes: [
@@ -403,7 +396,7 @@ const recetasBase = [
   {
     id: 21,
     title: "Risotto de Setas y Parmesano",
-    image: "https://images.pexels.com/photos/1203175/pexels-photo-1203175.jpeg",
+    image: "https://images.pexels.com/photos/5638527/pexels-photo-5638527.jpeg",
     readyInMinutes: 40,
     servings: 2,
     ingredientes: [
@@ -551,7 +544,8 @@ const recetasBase = [
   {
     id: 29,
     title: "Causa Limeña de Pollo",
-    image: "https://images.pexels.com/photos/6444350/pexels-photo-6444350.jpeg",
+    image:
+      "https://images.pexels.com/photos/28448385/pexels-photo-28448385.jpeg",
     readyInMinutes: 50,
     servings: 4,
     ingredientes: [

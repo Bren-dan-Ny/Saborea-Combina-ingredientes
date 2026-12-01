@@ -2,11 +2,11 @@ import { IconButton } from "@chakra-ui/react";
 import { LuHeart } from "react-icons/lu";
 import { useFavorites } from "../../../shared/context/FavoritesContext";
 import { useAuth } from "../../../shared/context/UserContext";
-import { toast } from "sonner"; // <-- Aquí va la notificación
+import { toast } from "sonner";
 
 interface FavoriteButtonProps {
   recipe: any;
-  isFloating?: boolean; // Es opcional, por defecto será false
+  isFloating?: boolean;
 }
 
 export const FavoriteButton = ({

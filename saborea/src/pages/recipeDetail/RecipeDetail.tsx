@@ -15,13 +15,18 @@ import {
   Separator,
 } from "@chakra-ui/react";
 import { FavoriteButton } from "../../components/card/favoriteButton/FavoriteButton";
-import { FaArrowLeft, FaRegClock } from "react-icons/fa6";
+import { FaArrowLeft, FaRegClock, FaCheck } from "react-icons/fa6";
 import BaseLayout from "../../shared/layout/BaseLayout";
 import Fondo from "../../assets/vayro-shapeScatter-113.png";
+import type {
+  RecipeDetails,
+  ExtendedIngredient,
+  RecipeStep,
+} from "../../modules/recipe";
 
 const RecipeDetail = () => {
   const { id } = useParams();
-  const [recipe, setRecipe] = useState<any>(null);
+  const [recipe, setRecipe] = useState<RecipeDetails | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -61,9 +66,7 @@ const RecipeDetail = () => {
 
   return (
     <BaseLayout>
-      {/* 1. CONTENEDOR PRINCIPAL: Ocupa el alto de la pantalla y mantiene todo unido */}
       <Box position="relative" w="100%" minH="85vh" py={10}>
-        {/* 2. FONDO: Está "detrás" de todo y cubre el 100% */}
         <Box
           position="absolute"
           top={0}
@@ -77,15 +80,13 @@ const RecipeDetail = () => {
           zIndex={0}
         />
 
-        {/* 3. CONTENEDOR DE LA TARJETA: Se encarga de centrar la tarjeta en la pantalla */}
         <Box
           maxW="1100px"
           mx="auto"
           px={{ base: 4, md: 8, lg: 12 }}
           position="relative"
-          zIndex={1} // <-- Por encima del fondo
+          zIndex={1}
         >
-          {/* 4. LA TARJETA BLANCA: Donde va todo tu contenido */}
           <Box
             bg="#fbfaf5"
             borderRadius="2xl"
@@ -145,19 +146,19 @@ const RecipeDetail = () => {
                     Ingredientes
                   </Heading>
                   <List.Root color="gray.600" gap={3}>
-                    {ingredientes.map((ing: any) => (
+                    {ingredientes.map((ing: ExtendedIngredient) => (
                       <List.Item
                         key={ing.id}
                         display="flex"
                         alignItems="center"
                       >
                         <Badge
-                          colorPalette="orangered"
+                          color="orangered"
                           mr={3}
                           borderRadius="full"
                           px={2}
                         >
-                          •
+                          <FaCheck />
                         </Badge>
                         <Text fontWeight="500">{ing.original}</Text>
                       </List.Item>
@@ -204,7 +205,7 @@ const RecipeDetail = () => {
                   </Heading>
 
                   <VStack align="stretch" gap={4}>
-                    {pasos.map((step: any) => (
+                    {pasos.map((step: RecipeStep) => (
                       <Box
                         key={step.number}
                         p={4}

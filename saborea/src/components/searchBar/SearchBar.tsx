@@ -56,7 +56,6 @@ const SearchBar = ({ onSearch, isLoading }: SearchHeroProps) => {
     if (selectedIngredients.length > 0) {
       onSearch(selectedIngredients.join(","));
     } else if (query.trim() !== "") {
-      // Si el usuario escribió pero no seleccionó de la lista, busca lo que escribió
       onSearch(query);
     }
   };

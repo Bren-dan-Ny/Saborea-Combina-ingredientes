@@ -38,7 +38,6 @@ export const RandomRecipeCard = ({ recipe }: RandomRecipeProps) => {
             objectPosition="center"
           />
 
-          {/* 1. Aquí reemplazamos todo el IconButton por tu componente */}
           <FavoriteButton recipe={recipe} isFloating={true} />
         </Box>
 

@@ -78,7 +78,6 @@ const Login = () => {
               <VStack gap={4} align="stretch">
                 <Field.Root>
                   <Field.Label>Usuario</Field.Label>
-                  {/* El atributo name es obligatorio para que FormData lo lea */}
                   <Input name="username" type="text" />
                 </Field.Root>
 
@@ -87,7 +86,6 @@ const Login = () => {
                   <Input name="password" type="password" />
                 </Field.Root>
 
-                {/* Mostramos el error si es que existe */}
                 {error && (
                   <Box color="red.500" fontSize="sm">
                     {error}

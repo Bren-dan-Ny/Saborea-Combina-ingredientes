@@ -65,7 +65,6 @@ const Header = () => {
         </RouterLink>
 
         <HStack gap={{ base: 3, md: 6 }}>
-          {/* 2. LÓGICA SIMPLIFICADA USANDO LA FUNCIÓN INTELIGENTE */}
           <Box
             as="button"
             onClick={handleRecetasClick}
@@ -85,36 +84,43 @@ const Header = () => {
           >
             Recetas
           </Box>
-
-          <NavLink
-            to={Paths.favorites}
-            style={({ isActive }) => ({
-              textDecoration: "none",
-              color: isActive ? "#171c1a" : "#4A5568",
-              fontWeight: isActive ? "normal" : 500,
-              fontSize: "0.875rem",
-              display: "flex",
-              alignItems: "center",
-              paddingBottom: "2px",
-              borderBottom: isActive
-                ? "2px solid orangered"
-                : "2px solid transparent",
-              transition: "all 0.2s ease",
-            })}
+          <Box
+            asChild
+            fontSize="0.875rem"
+            fontWeight={500}
+            color="#4A5568"
+            display="flex"
+            alignItems="center"
+            pb="2px"
+            borderBottom="2px solid transparent"
+            textDecoration="none"
+            transition="all 0.2s ease"
+            _hover={{
+              color: "#171c1a",
+              borderColor: "orangered",
+            }}
+            css={{
+              "&.active": {
+                color: "#171c1a",
+                borderColor: "orangered",
+              },
+            }}
           >
-            Favoritos
-            {favorites.length > 0 && (
-              <span
-                style={{
-                  color: "orangered",
-                  fontSize: "0.75rem",
-                  marginLeft: "4px",
-                }}
-              >
-                {favorites.length}
-              </span>
-            )}
-          </NavLink>
+            <NavLink to={Paths.favorites}>
+              Favoritos
+              {favorites.length > 0 && (
+                <span
+                  style={{
+                    color: "orangered",
+                    fontSize: "0.75rem",
+                    marginLeft: "4px",
+                  }}
+                >
+                  {favorites.length}
+                </span>
+              )}
+            </NavLink>
+          </Box>
         </HStack>
 
         {user ? (
