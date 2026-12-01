@@ -113,5 +113,3 @@ src/
 ## Autora
 
 **Dayana Ccama** — Lima, Perú
-
-- GitHub: _(tu enlace)_
